@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Start a Project | SixSpeed</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal: #0ABFBF;
+      --dark: #0d0d0d;
+      --steel: #1a1a1a;
+      --plate: #242424;
+      --muted: #555;
+      --light: #c8c8c8;
+      --white: #f0ede8;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, rgba(10, 191, 191, 0.16), transparent 28%),
+        linear-gradient(180deg, #101010 0%, #0d0d0d 100%);
+      color: var(--white);
+      font-family: 'Space Mono', monospace;
+      padding: 2rem;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .frame {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      border: 1px solid #2a2a2a;
+      background: rgba(20, 20, 20, 0.92);
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid #2a2a2a;
+    }
+
+    .logo,
+    .back-link {
+      text-decoration: none;
+    }
+
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.75rem;
+      letter-spacing: 0.12em;
+      color: var(--white);
+    }
+
+    .logo span,
+    .eyebrow,
+    .label {
+      color: var(--teal);
+    }
+
+    .back-link {
+      color: var(--muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .back-link:hover { color: var(--white); }
+
+    .content {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+    }
+
+    .intro,
+    .panel {
+      padding: 3rem 2rem;
+    }
+
+    .intro {
+      border-right: 1px solid #2a2a2a;
+    }
+
+    .eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.4rem, 8vw, 6.5rem);
+      line-height: 0.92;
+      letter-spacing: 0.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    .intro p {
+      max-width: 38rem;
+      color: var(--light);
+      line-height: 1.9;
+      font-size: 0.88rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .tile {
+      border: 1px solid #2a2a2a;
+      background: rgba(255, 255, 255, 0.02);
+      padding: 1rem;
+    }
+
+    .label {
+      display: block;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 0.55rem;
+    }
+
+    .tile p,
+    .meta p {
+      color: var(--light);
+      font-size: 0.8rem;
+      line-height: 1.75;
+    }
+
+    .panel h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.3rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 1.5rem;
+    }
+
+    form {
+      display: grid;
+      gap: 1rem;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid #2f2f2f;
+      background: var(--steel);
+      color: var(--white);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.82rem;
+      padding: 0.95rem 1rem;
+      outline: none;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--teal);
+    }
+
+    textarea {
+      min-height: 180px;
+      resize: vertical;
+    }
+
+    .submit {
+      border: none;
+      background: var(--teal);
+      color: var(--dark);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 1rem 1.2rem;
+      cursor: pointer;
+    }
+
+    .submit:hover { background: #0ad4d4; }
+
+    .meta {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #2a2a2a;
+    }
+
+    .meta a {
+      color: var(--white);
+      text-decoration: none;
+      border-bottom: 1px solid var(--teal);
+    }
+
+    @media (max-width: 860px) {
+      body { padding: 1rem; }
+
+      .content {
+        grid-template-columns: 1fr;
+      }
+
+      .intro {
+        border-right: none;
+        border-bottom: 1px solid #2a2a2a;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        padding: 1.2rem 1.2rem;
+      }
+
+      .intro,
+      .panel {
+        padding: 2rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="frame">
+    <div class="topbar">
+      <a href="index.html" class="logo">Six<span>Speed</span></a>
+      <a href="index.html" class="back-link">Back to Home</a>
+    </div>
+
+    <div class="content">
+      <section class="intro">
+        <p class="eyebrow">Project Intake</p>
+        <h1>Bring the brief.<br>We will handle the build.</h1>
+        <p>Use this page to sketch out the project, timeline, and constraints. The goal is simple: enough context to move from a vague idea to a scoped conversation about iOS, design, systems, or connected-product work.</p>
+
+        <div class="grid">
+          <div class="tile">
+            <span class="label">Best Fit</span>
+            <p>iOS apps, product design, UI systems, prototyping, architecture, and technical consulting.</p>
+          </div>
+          <div class="tile">
+            <span class="label">Helpful Context</span>
+            <p>What you are building, who it is for, what is blocked, and what success looks like.</p>
+          </div>
+          <div class="tile">
+            <span class="label">Timeline</span>
+            <p>Share any launch target, deadline, or milestone date so scope can be sized realistically.</p>
+          </div>
+          <div class="tile">
+            <span class="label">Budget Range</span>
+            <p>If you have one, include it. That makes tradeoffs around scope and pace much clearer early.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Start a Project</h2>
+        <form action="mailto:hello@sixspeed.studio" method="post" enctype="text/plain">
+          <input type="text" name="name" placeholder="Your name" required />
+          <input type="email" name="email" placeholder="Email address" required />
+          <input type="text" name="company" placeholder="Company or project" />
+          <input type="text" name="timeline" placeholder="Target timeline" />
+          <textarea name="details" placeholder="Project summary, goals, platform, design needs, and any technical constraints." required></textarea>
+          <button type="submit" class="submit">Send Inquiry</button>
+        </form>
+
+        <div class="meta">
+          <span class="label">Direct Contact</span>
+          <p>If you prefer email, reach out at <a href="mailto:hello@sixspeedtech.com">hello@sixspeedtech.com</a>.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
